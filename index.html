@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Marketplace</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/js/all.min.js" defer></script>
+  <script src="script.js" defer></script>
+</head>
+
+<body>
+  <!-- ===== HEADER ===== -->
+  <header>
+    <div class="container header-content">
+      <div class="header-left">
+        <div class="logo">
+          <i class="fas fa-store"></i>
+          <span>BAKULAN</span>
+        </div>
+      </div>
+
+      <div class="header-center">
+        <div class="search-bar">
+          <input type="text" id="searchInput" placeholder="Cari produk..." />
+          <button id="searchBtn"><i class="fas fa-search"></i></button>
+        </div>
+      </div>
+
+      <div class="header-right">
+        <div class="header-actions">
+          <div class="favorites-icon" id="favoritesIcon">
+            <i class="fas fa-heart"></i>
+            <div class="favorites-count" id="favoritesCount">0</div>
+          </div>
+          <div class="cart-icon" id="cartIcon">
+            <i class="fas fa-shopping-cart"></i>
+            <div class="cart-count" id="cartCount">0</div>
+          </div>
+        </div>
+        
+        <select id="categoryFilter" class="category-dropdown">
+          <option value="">Semua Kategori</option>
+          <option value="electronics">Elektronik</option>
+          <option value="jewelery">Perhiasan</option>
+          <option value="men's clothing">Pakaian Pria</option>
+          <option value="women's clothing">Pakaian Wanita</option>
+        </select>
+        
+        <a href="about.html">Tentang Kami</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===== PRODUK ===== -->
+  <main>
+    <div class="container">
+      <h2>Daftar Produk</h2>
+      <div id="productsContainer" class="products-grid"></div>
+    </div>
+  </main>
+
+  <!-- ===== MINI DETAIL POPUP ===== -->
+  <div id="miniDetail" class="mini-detail">
+    <div class="mini-overlay" id="closeMiniDetail"></div>
+    <div class="mini-card">
+      <button class="mini-close" id="miniCloseBtn">&times;</button>
+      <img id="miniImage" src="" alt="Detail" />
+      <h3 id="miniTitle"></h3>
+      <div id="miniDesc"></div>
+      <strong id="miniPrice"></strong>
+      <div class="mini-actions">
+        <button id="miniAddToCart" class="btn-primary">
+          <i class="fas fa-cart-plus"></i> Tambah ke Keranjang
+        </button>
+        <button id="miniAddToFavorites" class="btn-favorite">
+          <i class="far fa-heart"></i> Favorit
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== KERANJANG ===== -->
+  <aside id="cartPanel" class="cart-panel">
+    <div class="cart-content">
+      <div class="cart-header">
+        <h3>Keranjang Belanja</h3>
+        <button id="closeCart" class="close-btn">&times;</button>
+      </div>
+
+      <div id="cartItems" class="cart-items"></div>
+
+      <div class="checkout-summary">
+        <p><strong>Total:</strong> <span id="cartTotal">Rp 0</span></p>
+      </div>
+
+      <form id="checkoutForm" class="checkout-form">
+        <h4>Form Pembelian</h4>
+
+        <div class="form-group">
+          <label for="buyerName">Nama Lengkap</label>
+          <input type="text" id="buyerName" required />
+        </div>
+
+        <div class="form-group">
+          <label for="buyerAddress">Alamat Lengkap</label>
+          <input type="text" id="buyerAddress" required />
+        </div>
+
+        <div class="form-group">
+          <label for="buyerCity">Kota / Tujuan Kirim</label>
+          <input type="text" id="buyerCity" required />
+        </div>
+
+        <div class="form-group">
+          <label for="buyerNote">Catatan (Opsional)</label>
+          <textarea id="buyerNote"></textarea>
+        </div>
+
+        <button type="submit" class="btn-primary">
+          <i class="fab fa-whatsapp"></i> Kirim via WhatsApp
+        </button>
+      </form>
+    </div>
+  </aside>
+
+  <!-- ===== FAVORIT PANEL ===== -->
+  <aside id="favoritesPanel" class="favorites-panel">
+    <div class="favorites-content">
+      <div class="favorites-header">
+        <h3>Produk Favorit</h3>
+        <button id="closeFavorites" class="close-btn">&times;</button>
+      </div>
+
+      <div id="favoritesItems" class="favorites-items"></div>
+
+      <div class="favorites-empty" id="favoritesEmpty">
+        <i class="far fa-heart"></i>
+        <p>Belum ada produk favorit</p>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ===== FOOTER ===== -->
+  <footer>
+    <div class="container">
+      <p>&copy; BAKULAN - Nayaka Jalu</p>
+    </div>
+  </footer>
+</body>
+</html>
